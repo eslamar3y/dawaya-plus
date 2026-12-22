@@ -10,4 +10,18 @@
         <item name="android:textColorSecondary">@color/muted</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
+
+    <style name="AppDialogLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#FF0E7A6E</item>
+        <item name="android:colorPrimary">#FF0E7A6E</item>
+        <item name="android:textColorPrimary">#FF0B2545</item>
+        <item name="android:textColorSecondary">#FF5B6B79</item>
+    </style>
+
+    <style name="AppDialogDark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#FF2DD4BF</item>
+        <item name="android:colorPrimary">#FF2DD4BF</item>
+        <item name="android:textColorPrimary">#FFEDF3F8</item>
+        <item name="android:textColorSecondary">#FF94A6B8</item>
+    </style>
 </resources>

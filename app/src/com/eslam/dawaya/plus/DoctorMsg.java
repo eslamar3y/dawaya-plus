@@ -195,7 +195,7 @@ public final class DoctorMsg {
 
     private void pickFrom() {
         Calendar c = Calendar.getInstance();
-        DatePickerDialog dlg = new DatePickerDialog(host, new DatePickerDialog.OnDateSetListener() {
+        DatePickerDialog dlg = new DatePickerDialog(host, Ui.dialogTheme(host), new DatePickerDialog.OnDateSetListener() {
             @Override public void onDateSet(DatePicker v, int y, int mo, int day) {
                 Calendar cc = Calendar.getInstance();
                 cc.set(y, mo, day, 0, 0, 0);

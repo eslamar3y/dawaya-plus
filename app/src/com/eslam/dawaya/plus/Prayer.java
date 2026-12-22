@@ -231,6 +231,124 @@ public final class Prayer {
                 midnight + Math.round(isha) * 60000L};
     }
 
+    /** Six prayer slots including Sunrise (الشروق), for the two-column prayer widget. */
+    public static final String[] NAMES6 = {"الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"};
+
+    /** Calligraphic weekday names with full tashkeel (Saturday..Friday). */
+    public static final String[] WEEK_TASHKEEL = {
+            "السَّبْت", "الأَحَد", "الإِثْنَيْن", "الثُّلاثَاء", "الأَرْبِعَاء", "الخَمِيس", "الجُمُعَة"
+    };
+
+    private static final String[] HIJRI_MONTHS = {
+            "محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة",
+            "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"
+    };
+
+    private static final String[] GREG_MONTHS = {
+            "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+            "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+    };
+
+    public static long[] times6(Context c, String day) {
+        double[] p = place(c);
+        TimeZone zone = TimeZone.getTimeZone(zoneId(c));
+        int y = 2000, m = 1, d = 1;
+        try {
+            y = Integer.parseInt(day.substring(0, 4));
+            m = Integer.parseInt(day.substring(5, 7));
+            d = Integer.parseInt(day.substring(8, 10));
+        } catch (Throwable ignored) {
+        }
+        Calendar noon = Calendar.getInstance(zone);
+        noon.clear();
+        noon.set(y, m - 1, d, 12, 0, 0);
+        int tzMin = zone.getOffset(noon.getTimeInMillis()) / 60000;
+        double lat = p[0], lon = p[1];
+        double jd = julian(y, m, d) - lon / 360.0;
+        double t = (jd - 2451545.0) / 36525.0;
+        double L0 = mod360(280.46646 + 36000.76983 * t + 0.0003032 * t * t);
+        double M = mod360(357.52911 + 35999.05029 * t - 0.0001537 * t * t);
+        double e = 0.016708634 - 0.000042037 * t - 0.0000001267 * t * t;
+        double C = Math.sin(rad(M)) * (1.914602 - 0.004817 * t - 0.000014 * t * t)
+                + Math.sin(rad(2 * M)) * (0.019993 - 0.000101 * t)
+                + Math.sin(rad(3 * M)) * 0.000289;
+        double trueLong = L0 + C;
+        double omega = 125.04 - 1934.136 * t;
+        double lambda = trueLong - 0.00569 - 0.00478 * Math.sin(rad(omega));
+        double eps0 = 23 + 26 / 60.0 + 21.448 / 3600.0
+                - (46.8150 * t + 0.00059 * t * t - 0.001813 * t * t * t) / 3600.0;
+        double eps = eps0 + 0.00256 * Math.cos(rad(omega));
+        double decl = Math.asin(Math.sin(rad(eps)) * Math.sin(rad(lambda)));
+        double yv = Math.tan(rad(eps / 2.0));
+        yv = yv * yv;
+        double eqTime = 4 * deg(yv * Math.sin(2 * rad(L0))
+                - 2 * e * Math.sin(rad(M))
+                + 4 * e * yv * Math.sin(rad(M)) * Math.cos(2 * rad(L0))
+                - 0.5 * yv * yv * Math.sin(4 * rad(L0))
+                - 1.25 * e * e * Math.sin(2 * rad(M)));
+        double dhuhr = 720 - 4 * lon - eqTime + tzMin;
+        double declDeg = deg(decl);
+        double sunrise = dhuhr - 4 * hourAngle(lat, declDeg, 0.833);
+        double maghrib = dhuhr + 4 * hourAngle(lat, declDeg, 0.833);
+        int mi = clamp(method(c), 0, FAJR_ANGLE.length - 1);
+        double fajr = dhuhr - 4 * hourAngle(lat, declDeg, FAJR_ANGLE[mi]);
+        double isha = ISHA_ANGLE[mi] > 0
+                ? dhuhr + 4 * hourAngle(lat, declDeg, ISHA_ANGLE[mi])
+                : maghrib + 90;
+        double asrMin = dhuhr + 4 * asrHourAngle(lat, declDeg, asr(c) == 1 ? 2.0 : 1.0);
+        Calendar mid = Calendar.getInstance(zone);
+        mid.clear();
+        mid.set(y, m - 1, d, 0, 0, 0);
+        long midnight = mid.getTimeInMillis();
+        return new long[]{
+                midnight + Math.round(fajr) * 60000L,
+                midnight + Math.round(sunrise) * 60000L,
+                midnight + Math.round(dhuhr) * 60000L,
+                midnight + Math.round(asrMin) * 60000L,
+                midnight + Math.round(maghrib) * 60000L,
+                midnight + Math.round(isha) * 60000L};
+    }
+
+    /** 12-hour time without AM/PM suffix, e.g., "5:30", "12:41". */
+    public static String h12Short(long ms, TimeZone zone) {
+        Calendar cal = Calendar.getInstance(zone);
+        cal.setTimeInMillis(ms);
+        int h = cal.get(Calendar.HOUR_OF_DAY) % 12;
+        if (h == 0) h = 12;
+        int min = cal.get(Calendar.MINUTE);
+        return h + ":" + (min < 10 ? "0" : "") + min;
+    }
+
+    /** Offline Kuwaiti/tabular Hijri date string, e.g., "12 رجب 1448". */
+    public static String hijriDate(Calendar cal) {
+        int day = cal.get(Calendar.DAY_OF_MONTH);
+        int month = cal.get(Calendar.MONTH) + 1;
+        int year = cal.get(Calendar.YEAR);
+        int m = month, y = year;
+        if (m < 3) { y -= 1; m += 12; }
+        int a = y / 100;
+        int b = 2 - a + (a / 4);
+        long jd = (long) Math.floor(365.25 * (y + 4716)) + (long) Math.floor(30.6001 * (m + 1)) + day + b - 1524;
+        long l = jd - 1948440 + 10632;
+        long n = (l - 1) / 10631;
+        l = l - 10631 * n + 354;
+        long j = ((10985 - l) / 5316) * ((50 * l) / 17719) + (l / 5670) * ((43 * l) / 15238);
+        l = l - ((30 - j) / 15) * ((17719 * j) / 50) - (j / 16) * ((15238 * j) / 43) + 29;
+        int hm = (int) ((24 * l) / 709);
+        int hd = (int) (l - (709 * hm) / 24);
+        int hy = (int) (30 * n + j - 30);
+        int mi = clamp(hm - 1, 0, 11);
+        return hd + " " + HIJRI_MONTHS[mi] + " " + hy;
+    }
+
+    /** Arabic Gregorian date string, e.g., "22 ديسمبر 2026". */
+    public static String gregorianDate(Calendar cal) {
+        int d = cal.get(Calendar.DAY_OF_MONTH);
+        int m = clamp(cal.get(Calendar.MONTH), 0, 11);
+        int y = cal.get(Calendar.YEAR);
+        return d + " " + GREG_MONTHS[m] + " " + y;
+    }
+
     /** Index 0..4 of the prayer that comes next, and the timestamp it falls on. */
     public static Object[] next(Context c) {
         long now = System.currentTimeMillis();

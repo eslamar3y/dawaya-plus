@@ -39,6 +39,7 @@ echo "== aapt2 link"
 "$BT/aapt2" link -o "$OUT/base.apk" \
   -I "$AJ" \
   --manifest "$APP/AndroidManifest.xml" \
+  -A "$APP/assets" \
   --java "$OUT/gen" \
   --min-sdk-version 24 --target-sdk-version 34 \
   --version-code "$VER_CODE" --version-name "$VER_NAME" \

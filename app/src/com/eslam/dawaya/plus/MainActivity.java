@@ -489,6 +489,8 @@ public class MainActivity extends Activity {
         return null;
     }
 
+    private boolean pillPlaced = false;
+
     /** Slide the plate under the open tab; nothing else in the bar moves. */
     private void movePill(final int idx) {
         if (navPill == null || navBar == null || items == null || items[idx] == null) return;
@@ -504,13 +506,16 @@ public class MainActivity extends Activity {
             return;
         }
         FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) navPill.getLayoutParams();
+        lp.gravity = Gravity.TOP | Gravity.LEFT;
         lp.width = item.getWidth();
         lp.height = item.getHeight();
         lp.leftMargin = 0;
+        lp.rightMargin = 0;
         lp.topMargin = navBar.getTop() + item.getTop();
         navPill.setLayoutParams(lp);
         float target = navBar.getLeft() + item.getLeft();
-        if (navPill.getTranslationX() == 0f && idx == 0) {
+        if (!pillPlaced) {
+            pillPlaced = true;
             navPill.setTranslationX(target);
         } else {
             navPill.animate().translationX(target).setDuration(200)

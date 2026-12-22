@@ -144,7 +144,9 @@ public class TodayScreen extends LinearLayout {
         int streak = computeStreak(db);
         if (streak > 0) {
             String sText = streak == 1 ? "التزام يوم متتالي"
-                    : (streak == 2 ? "التزام يومين متتاليين" : "التزام " + streak + " أيام متتالية");
+                    : (streak == 2 ? "التزام يومين متتاليين"
+                    : (streak <= 10 ? "التزام " + streak + " أيام متتالية"
+                    : "التزام " + streak + " يوم متتالي"));
             TextView badge = Ui.chip(host, sText, Ui.ACCENT_SOFT, Ui.ACCENT_INK);
             top.addView(badge, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -244,29 +246,33 @@ public class TodayScreen extends LinearLayout {
             return c;
         }
         boolean today = next.at.startsWith(Sched.today());
+        boolean dark = Theme.dark(host);
+        int heroInk = 0xFFFFFFFF;
+        int heroMuted = dark ? 0xCCBCE3DF : 0xDDFFFFFF;
 
         LinearLayout c = Ui.card(host, Ui.ACCENT, 20, 18);
         android.graphics.drawable.GradientDrawable grad = new android.graphics.drawable.GradientDrawable(
                 android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
-                Theme.dark(host)
-                        ? new int[]{0xFF28A99A, 0xFF156975}
+                dark
+                        ? new int[]{0xFF103F41, 0xFF0B2732}
                         : new int[]{0xFF0E7A6E, 0xFF0A5866});
         grad.setCornerRadius(Ui.dp(host, 20));
+        if (dark) grad.setStroke(Math.max(1, Ui.dp(host, 1f)), 0xFF216466);
         c.setBackground(grad);
 
         LinearLayout headerRow = Ui.row(host);
-        TextView hdr = Ui.text(host, "\u0627\u0644\u062c\u0631\u0639\u0629 \u0627\u0644\u062c\u0627\u064a\u0629", 12.5f, 0xDDFFFFFF, true);
+        TextView hdr = Ui.text(host, "\u0627\u0644\u062c\u0631\u0639\u0629 \u0627\u0644\u062c\u0627\u064a\u0629", 12.5f, heroMuted, true);
         headerRow.addView(hdr, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         String cd = countdownText(next.at);
         if (cd.length() > 0) {
-            TextView cdView = Ui.text(host, cd, 12f, Ui.ON_ACCENT, true);
-            cdView.setBackground(Ui.bg(0x33FFFFFF, 12, host));
+            TextView cdView = Ui.text(host, cd, 12f, dark ? 0xFF5EEAD4 : 0xFFFFFFFF, true);
+            cdView.setBackground(Ui.bg(dark ? 0x262DD4BF : 0x33FFFFFF, 12, host));
             cdView.setPadding(Ui.dp(host, 10), Ui.dp(host, 4), Ui.dp(host, 10), Ui.dp(host, 4));
             headerRow.addView(cdView);
         }
         c.addView(headerRow);
 
-        TextView time = Ui.text(host, Sched.pretty(next.at), 27, Ui.ON_ACCENT, true);
+        TextView time = Ui.text(host, Sched.pretty(next.at), 27, heroInk, true);
         time.setPadding(0, Ui.dp(host, 8), 0, Ui.dp(host, 8));
         c.addView(time);
 
@@ -278,12 +284,12 @@ public class TodayScreen extends LinearLayout {
                 0, nameText.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         if (doseText.length() > 0) {
             int at = nameText.length() + 1;
-            block.setSpan(new android.text.style.ForegroundColorSpan(0xE6FFFFFF),
+            block.setSpan(new android.text.style.ForegroundColorSpan(heroMuted),
                     at, block.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             block.setSpan(new android.text.style.RelativeSizeSpan(0.8f),
                     at, block.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
-        TextView medLine = Ui.text(host, "", 16, Ui.ON_ACCENT, false);
+        TextView medLine = Ui.text(host, "", 16, heroInk, false);
         medLine.setText(block);
         medLine.setGravity(Gravity.RIGHT);
         medLine.setTextDirection(TextView.TEXT_DIRECTION_RTL);
@@ -294,10 +300,11 @@ public class TodayScreen extends LinearLayout {
         if (today) {
             final Model.Dose d = next;
             LinearLayout acts = Ui.row(host);
-            TextView take = Ui.text(host, "\u0623\u062e\u0630\u062a\u0647", 15f, Ui.ACCENT_INK, true);
+            TextView take = Ui.text(host, "\u0623\u062e\u0630\u062a\u0647", 15f,
+                    dark ? 0xFF042420 : Ui.ACCENT_INK, true);
             take.setGravity(Gravity.CENTER);
             take.setSingleLine(true);
-            take.setBackground(Ui.bg(Ui.CARD, 14, host));
+            take.setBackground(Ui.bg(dark ? 0xFF2DD4BF : Ui.CARD, 14, host));
             take.setPadding(0, Ui.dp(host, 14), 0, Ui.dp(host, 14));
             take.setOnClickListener(new OnClickListener() {
                 @Override
@@ -308,10 +315,10 @@ public class TodayScreen extends LinearLayout {
             acts.addView(take, new LinearLayout.LayoutParams(0,
                     ViewGroup.LayoutParams.WRAP_CONTENT, 1.5f));
 
-            TextView snooze = Ui.text(host, "تأجيل 15 د", 13.5f, Ui.ON_ACCENT, true);
+            TextView snooze = Ui.text(host, "تأجيل 15 د", 13.5f, heroInk, true);
             snooze.setGravity(Gravity.CENTER);
             snooze.setSingleLine(true);
-            snooze.setBackground(Ui.bg(0x33FFFFFF, 14, host));
+            snooze.setBackground(Ui.bg(dark ? 0x22FFFFFF : 0x33FFFFFF, 14, host));
             snooze.setPadding(0, Ui.dp(host, 14), 0, Ui.dp(host, 14));
             snooze.setOnClickListener(new OnClickListener() {
                 @Override
@@ -324,10 +331,10 @@ public class TodayScreen extends LinearLayout {
             snlp.setMarginStart(Ui.dp(host, 8));
             acts.addView(snooze, snlp);
 
-            TextView skip = Ui.text(host, "\u0641\u0627\u062a\u062a\u0646\u064a", 13.5f, Ui.ON_ACCENT, true);
+            TextView skip = Ui.text(host, "\u0641\u0627\u062a\u062a\u0646\u064a", 13.5f, heroInk, true);
             skip.setGravity(Gravity.CENTER);
             skip.setSingleLine(true);
-            skip.setBackground(Ui.bg(0x26FFFFFF, 14, host));
+            skip.setBackground(Ui.bg(dark ? 0x18FFFFFF : 0x26FFFFFF, 14, host));
             skip.setPadding(0, Ui.dp(host, 14), 0, Ui.dp(host, 14));
             skip.setOnClickListener(new OnClickListener() {
                 @Override
@@ -341,7 +348,7 @@ public class TodayScreen extends LinearLayout {
             acts.addView(skip, slp);
             c.addView(acts, Ui.wide(host, 16));
         } else {
-            c.addView(Ui.text(host, "\u0645\u0641\u064a\u0634 \u062c\u0631\u0639\u0627\u062a \u0645\u062a\u0628\u0642\u064a\u0629 \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647.", 12, 0xE6FFFFFF, false),
+            c.addView(Ui.text(host, "\u0645\u0641\u064a\u0634 \u062c\u0631\u0639\u0627\u062a \u0645\u062a\u0628\u0642\u064a\u0629 \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647.", 12, heroMuted, false),
                     Ui.wide(host, 8));
         }
         return c;
@@ -546,7 +553,7 @@ public class TodayScreen extends LinearLayout {
     /** Any dose can be moved to any status from its chip, and the change is undoable. */
     static void chooseStatus(final MainActivity host, final Model.Dose d) {
         final String[] labels = new String[]{"أخذته", "فاتتني", "اتخطتها", "رجّعها للانتظار"};
-        new android.app.AlertDialog.Builder(host)
+        new android.app.AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle(d.medName + "  ·  " + Sched.pretty(d.at))
                 .setItems(labels, new android.content.DialogInterface.OnClickListener() {
                     @Override

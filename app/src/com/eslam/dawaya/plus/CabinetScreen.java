@@ -428,7 +428,7 @@ public class CabinetScreen extends LinearLayout {
                 String.valueOf(Math.max(1, m.packStrips * m.packTabs)));
         final android.widget.EditText priceField = buyField(box, "سعر العلبة (جنيه)",
                 m.priceBox > 0 ? Ui.qty(m.priceBox) : "");
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("زودت المخزون")
                 .setView(box)
                 .setPositiveButton("زوّد", new DialogInterface.OnClickListener() {
@@ -481,7 +481,7 @@ public class CabinetScreen extends LinearLayout {
         final Db db = Db.get(host);
         int today = db.prnCountOn(m.id, Sched.today());
         if (m.maxPerDay > 0 && today >= m.maxPerDay) {
-            new AlertDialog.Builder(host)
+            new AlertDialog.Builder(host, Ui.dialogTheme(host))
                     .setTitle("وصلت للحد الأقصى النهاردة")
                     .setMessage("الحد اللي سجلته " + m.maxPerDay + " في اليوم، وأخدت " + today
                             + ". أسجلها برضه؟")
@@ -501,7 +501,7 @@ public class CabinetScreen extends LinearLayout {
             long gap = lastMs > 0 ? (System.currentTimeMillis() - lastMs) / 60000L : Long.MAX_VALUE;
             if (gap < m.minGapMin) {
                 long left = m.minGapMin - gap;
-                new AlertDialog.Builder(host)
+                new AlertDialog.Builder(host, Ui.dialogTheme(host))
                         .setTitle("بدرى على الجرعة اللي بعدها")
                         .setMessage("آخر مرة " + Sched.pretty(last.get(0).at) + "، والحد الأدنى اللي سجلته "
                                 + m.minGapMin + " دقيقة. فاضل " + left + " دقيقة. أسجلها برضه؟")

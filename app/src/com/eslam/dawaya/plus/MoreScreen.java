@@ -634,7 +634,7 @@ public class MoreScreen extends LinearLayout {
 
     private void pickCity() {
         final String[] names = Prayer.CITY_NAMES;
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("المكان")
                 .setItems(names, new DialogInterface.OnClickListener() {
                     @Override
@@ -797,7 +797,7 @@ public class MoreScreen extends LinearLayout {
         Calendar c = Calendar.getInstance();
         long ms = Sched.parse(current);
         if (ms > 0) c.setTimeInMillis(ms);
-        new DatePickerDialog(host, new DatePickerDialog.OnDateSetListener() {
+        new DatePickerDialog(host, Ui.dialogTheme(host), new DatePickerDialog.OnDateSetListener() {
             @Override
             public void onDateSet(DatePicker v, int y, int m, int day) {
                 Calendar cc = Calendar.getInstance();
@@ -846,7 +846,7 @@ public class MoreScreen extends LinearLayout {
         final String[] opts = Build.VERSION.SDK_INT >= 29
                 ? new String[]{"\u0643\u0627\u0645\u064a\u0631\u0627", "\u0645\u0646 \u0627\u0644\u0645\u0639\u0631\u0636"}
                 : new String[]{"\u0645\u0646 \u0627\u0644\u0645\u0639\u0631\u0636"};
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("\u0625\u0636\u0627\u0641\u0629 \u0635\u0648\u0631\u0629")
                 .setItems(opts, new DialogInterface.OnClickListener() {
                     @Override
@@ -896,7 +896,7 @@ public class MoreScreen extends LinearLayout {
         in.setTextDirection(View.TEXT_DIRECTION_RTL);
         int pad = Ui.dp(host, 16);
         in.setPadding(pad, pad, pad, pad);
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle(save ? "كلمة سر النسخة" : "كلمة سر الملف")
                 .setMessage(save ? "هتتطلبها تاني وقت الاسترجاع. مفيش طريقة لاسترجاعها لو نسيتها."
                         : "اكتب نفس كلمة السر اللي عملت بيها الملف.")
@@ -979,7 +979,7 @@ public class MoreScreen extends LinearLayout {
         try {
             byte[] blob = readAll(source);
             final String json = Backup.open(blob, pendingPassword);
-            new AlertDialog.Builder(host)
+            new AlertDialog.Builder(host, Ui.dialogTheme(host))
                     .setTitle("هيتم استبدال كل حاجة")
                     .setMessage("كل الأدوية والمواعيد والسجل اللي على الموبايل هيتشالوا، ويحل مكانهم اللي في الملف. "
                             + "ده ما ينفعش يترجع بعد كده. متأكد؟")
@@ -1401,7 +1401,7 @@ public class MoreScreen extends LinearLayout {
         }
         if (!any) b.append("\u0645\u0641\u064a\u0634 \u0623\u062f\u0648\u064a\u0629 \u0645\u062c\u062f\u0648\u0644\u0629.");
         final String text = b.toString();
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("\u0634\u0646\u0637\u0629 \u0627\u0644\u0633\u0641\u0631")
                 .setMessage(text)
                 .setPositiveButton("\u0627\u0628\u0639\u062a\u0647\u0627", new DialogInterface.OnClickListener() {
@@ -1423,7 +1423,7 @@ public class MoreScreen extends LinearLayout {
                 "-1 \u0633\u0627\u0639\u0629", "+1 \u0633\u0627\u0639\u0629", "+2 \u0633\u0627\u0639\u0629",
                 "+3 \u0633\u0627\u0639\u0629"};
         final int[] shifts = new int[]{-3, -2, -1, 1, 2, 3};
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("\u0627\u0646\u0642\u0644 \u0645\u0648\u0627\u0639\u064a\u062f \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629 \u0628\u0643\u0627\u0645\u061f")
                 .setItems(opts, new DialogInterface.OnClickListener() {
                     @Override

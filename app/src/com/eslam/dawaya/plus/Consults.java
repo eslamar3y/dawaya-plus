@@ -108,7 +108,7 @@ public final class Consults {
         int p = Ui.dp(host, 16);
         tv.setPadding(p, p, p, p);
         sc.addView(tv);
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle(Sched.prettyDay(c.at))
                 .setView(sc)
                 .setPositiveButton("نسخ", new DialogInterface.OnClickListener() {
@@ -126,7 +126,7 @@ public final class Consults {
     }
 
     private void confirmDelete(final Model.Consultation c) {
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("تمسح الاستشارة؟")
                 .setMessage("الرسالة اللي محفوظة يوم " + Sched.prettyDay(c.at) + " هتتشال، ومش هينفع ترجعها.")
                 .setPositiveButton("امسح", new DialogInterface.OnClickListener() {

@@ -552,7 +552,7 @@ public class MedsScreen extends LinearLayout {
     // ---------- pause / resume ----------
     private void pause(final Model.Med m) {
         final String[] labels = new String[]{"أسبوع", "أسبوعين", "شهر", "لحد ما أرجع"};
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("إيقاف " + m.name + " مؤقتًا")
                 .setItems(labels, new DialogInterface.OnClickListener() {
                     @Override
@@ -585,7 +585,7 @@ public class MedsScreen extends LinearLayout {
         Calendar c = Calendar.getInstance();
         long ms = Sched.parse(Db.get(host).trackFloor(m));
         if (ms > 0) c.setTimeInMillis(ms);
-        new DatePickerDialog(host, new DatePickerDialog.OnDateSetListener() {
+        new DatePickerDialog(host, Ui.dialogTheme(host), new DatePickerDialog.OnDateSetListener() {
             @Override
             public void onDateSet(DatePicker v, int y, int mo, int day) {
                 Calendar cc = Calendar.getInstance();
@@ -597,7 +597,7 @@ public class MedsScreen extends LinearLayout {
     }
 
     private void confirmTrack(final Model.Med m, final String from) {
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle(m.name + " من " + Sched.prettyDay(from))
                 .setMessage("هتتعلم جرعات الدوا ده من اليوم ده لحد دلوقتي كأنها اتأخذت، والنسبة بتاعته هتتحسب من التاريخ ده بس. تقدر ترجعها في أي وقت.")
                 .setPositiveButton("أيوة", new DialogInterface.OnClickListener() {
@@ -626,7 +626,7 @@ public class MedsScreen extends LinearLayout {
 
     private void confirmClearBulk(final Model.Med m) {
         final int n = Db.get(host).bulkMarkedCount(m.id);
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("تراجع عن التحديد الجماعي")
                 .setMessage("هترجع " + n + " جرعة من " + m.name + " زي ما كانت قبل التحديد، والحساب هيرجع من تاريخ بداية الدوا. متأكد؟")
                 .setPositiveButton("رجّعها", new DialogInterface.OnClickListener() {
@@ -644,7 +644,7 @@ public class MedsScreen extends LinearLayout {
     }
 
     private void confirmDelete(final Model.Med m) {
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("حذف " + m.name)
                 .setMessage("هيتشال الدوا وكل سجله. متأكد؟")
                 .setPositiveButton("احذف", new DialogInterface.OnClickListener() {

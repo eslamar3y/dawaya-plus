@@ -42,24 +42,29 @@ public final class Ui {
 
     private Ui() {}
 
+    /** Explicit dialog theme so DatePickerDialog/TimePickerDialog/AlertDialog always match app theme. */
+    public static int dialogTheme(Context c) {
+        return Theme.dark(c) ? R.style.AppDialogDark : R.style.AppDialogLight;
+    }
+
     /** Load the palette for the current theme mode. */
     public static void apply(Context c) {
         if (Theme.dark(c)) {
-            BG = 0xFF0C1520;
-            CARD = 0xFF152131;
-            CARD2 = 0xFF1E2C3B;
-            FIELD = 0xFF1A2735;
-            LINE = 0xFF28394B;
-            TEXT = 0xFFE8EFF5;
-            MUTED = 0xFF9DB0C0;
-            ACCENT = 0xFF3FBDAE;
-            ACCENT_INK = 0xFF8ADBCF;
-            ACCENT_SOFT = 0xFF10393A;
-            ON_ACCENT = 0xFF05221F;
-            BAD = 0xFFFF9E97;
-            BAD_SOFT = 0xFF3B1F1D;
-            WARN = 0xFFFFC46B;
-            WARN_SOFT = 0xFF3A2C16;
+            BG = 0xFF0A0F17;
+            CARD = 0xFF121A26;
+            CARD2 = 0xFF1B2636;
+            FIELD = 0xFF16202E;
+            LINE = 0xFF233245;
+            TEXT = 0xFFF0F5FA;
+            MUTED = 0xFF93A5B8;
+            ACCENT = 0xFF2DD4BF;
+            ACCENT_INK = 0xFF5EEAD4;
+            ACCENT_SOFT = 0xFF113538;
+            ON_ACCENT = 0xFF042420;
+            BAD = 0xFFF87171;
+            BAD_SOFT = 0xFF3A1D22;
+            WARN = 0xFFFBBF24;
+            WARN_SOFT = 0xFF362A14;
         } else {
             BG = 0xFFF4F9FA;
             CARD = 0xFFFFFFFF;

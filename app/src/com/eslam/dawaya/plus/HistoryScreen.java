@@ -238,7 +238,7 @@ public class HistoryScreen extends LinearLayout {
 
     /** Long-press on a cabinet dose anywhere in the log: take it back, at any time. */
     static void confirmRemove(final MainActivity host, final Model.Dose d) {
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("أشيل الجرعة دي من السجل؟")
                 .setMessage(d.medName + " · " + Sched.pretty(d.at)
                         + "\nهتتشال من السجل وترجع وحدة واحدة للمخزن.")
@@ -456,7 +456,7 @@ public class HistoryScreen extends LinearLayout {
             if (d.medDose.length() > 0) b.append(" \u2014 ").append(d.medDose);
             b.append("\n");
         }
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle(Sched.prettyDay(day))
                 .setMessage(b.toString())
                 .setPositiveButton("\u062a\u0645\u0627\u0645", null)

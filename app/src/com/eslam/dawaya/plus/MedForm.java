@@ -681,7 +681,7 @@ public class MedForm {
      */
     private void askUnitChange(final Model.Med existing, final String from, final double bal,
                                final String to) {
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("الوحدة اتغيرت")
                 .setMessage("الرصيد دلوقتي " + Ui.qty(bal) + " " + from
                         + ".\nتحب الرقم يفضل " + Ui.qty(bal) + " " + to
@@ -833,7 +833,7 @@ public class MedForm {
         Calendar c = Calendar.getInstance();
         long ms = Sched.parse(expiry);
         if (ms > 0) c.setTimeInMillis(ms);
-        new DatePickerDialog(host, new DatePickerDialog.OnDateSetListener() {
+        new DatePickerDialog(host, Ui.dialogTheme(host), new DatePickerDialog.OnDateSetListener() {
             @Override
             public void onDateSet(DatePicker v, int y, int m, int day) {
                 Calendar cc = Calendar.getInstance();
@@ -849,7 +849,7 @@ public class MedForm {
         Calendar c = Calendar.getInstance();
         long ms = Sched.parse(openedAt);
         if (ms > 0) c.setTimeInMillis(ms);
-        new DatePickerDialog(host, new DatePickerDialog.OnDateSetListener() {
+        new DatePickerDialog(host, Ui.dialogTheme(host), new DatePickerDialog.OnDateSetListener() {
             @Override
             public void onDateSet(DatePicker v, int y, int m, int day) {
                 Calendar cc = Calendar.getInstance();
@@ -883,7 +883,7 @@ public class MedForm {
         final List<String> names = new ArrayList<String>();
         names.add("بدون دكتور");
         for (Model.Doctor doc : doctors) names.add(doc.name);
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("الدكتور")
                 .setItems(names.toArray(new String[0]), new DialogInterface.OnClickListener() {
                     @Override
@@ -899,7 +899,7 @@ public class MedForm {
         Calendar c = Calendar.getInstance();
         long ms = Sched.parse(startDate);
         if (ms > 0) c.setTimeInMillis(ms);
-        new DatePickerDialog(host, new DatePickerDialog.OnDateSetListener() {
+        new DatePickerDialog(host, Ui.dialogTheme(host), new DatePickerDialog.OnDateSetListener() {
             @Override
             public void onDateSet(DatePicker v, int y, int m, int day) {
                 Calendar cc = Calendar.getInstance();
@@ -913,7 +913,7 @@ public class MedForm {
 
     private void pickTime() {
         Calendar c = Calendar.getInstance();
-        new TimePickerDialog(host, new TimePickerDialog.OnTimeSetListener() {
+        new TimePickerDialog(host, Ui.dialogTheme(host), new TimePickerDialog.OnTimeSetListener() {
             @Override
             public void onTimeSet(TimePicker v, int h, int m) {
                 Model.Time t = new Model.Time();
@@ -1141,7 +1141,7 @@ public class MedForm {
         String msg = "قبل: " + Sched.versionSummary(open, m.everyDays)
                 + "\nبعد: " + Sched.versionSummary(next, m.everyDays)
                 + "\n\nالجرعات اللي فاتت بتفضل زي ما هي في السجل، والجديد بيبدأ من اليوم اللي تختاره.";
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("التغيير من النهاردة ولا من تاريخ تاني؟")
                 .setMessage(msg)
                 .setPositiveButton("من النهاردة", new DialogInterface.OnClickListener() {
@@ -1162,7 +1162,7 @@ public class MedForm {
 
     private void pickChangeDay(final Model.Med m) {
         Calendar c = Calendar.getInstance();
-        final DatePickerDialog dlg = new DatePickerDialog(host, new DatePickerDialog.OnDateSetListener() {
+        final DatePickerDialog dlg = new DatePickerDialog(host, Ui.dialogTheme(host), new DatePickerDialog.OnDateSetListener() {
             @Override
             public void onDateSet(DatePicker v, int y, int mo, int day) {
                 Calendar cc = Calendar.getInstance();
@@ -1276,7 +1276,7 @@ public class MedForm {
             return;
         }
         final String[] items = lines.toArray(new String[0]);
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("اللي اتقرا من الصورة")
                 .setItems(items, new DialogInterface.OnClickListener() {
                     @Override

@@ -148,7 +148,7 @@ public final class Profiles {
         wrap.setPadding(Ui.dp(host, 16), Ui.dp(host, 8), Ui.dp(host, 16), 0);
         wrap.addView(e, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle(editing == null ? "بروفايل جديد" : "اسم البروفايل")
                 .setView(wrap)
                 .setPositiveButton("حفظ", new DialogInterface.OnClickListener() {
@@ -182,7 +182,7 @@ public final class Profiles {
             return;
         }
         int rows = db.profileRows(p.id);
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("حذف " + p.name + "؟")
                 .setMessage("هيتحذف معاه " + rows + " عنصر: الأدوية والجرعات والدكاترة والملاحظات والصور."
                         + "\nمش ممكن نرجّعهم بعد كده.")

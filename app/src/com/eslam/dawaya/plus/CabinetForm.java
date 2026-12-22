@@ -446,7 +446,7 @@ public class CabinetForm {
         java.util.Calendar c = java.util.Calendar.getInstance();
         long ms = Sched.parse(isExpiry ? expiry : openedAt);
         if (ms > 0) c.setTimeInMillis(ms);
-        new android.app.DatePickerDialog(host, new android.app.DatePickerDialog.OnDateSetListener() {
+        new android.app.DatePickerDialog(host, Ui.dialogTheme(host), new android.app.DatePickerDialog.OnDateSetListener() {
             @Override
             public void onDateSet(android.widget.DatePicker v, int y, int m, int day) {
                 java.util.Calendar cc = java.util.Calendar.getInstance();
@@ -462,7 +462,7 @@ public class CabinetForm {
 
     /** One question, and nothing is written until he answers it. */
     private void askUnitChange(final Model.Med existing, final String from, final String to) {
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("الوحدة اتغيرت")
                 .setMessage("الرصيد دلوقتي " + Ui.qty(existing.inventoryLeft) + " " + from
                         + ".\nتحب الرقم يفضل " + Ui.qty(existing.inventoryLeft) + " " + to
@@ -556,7 +556,7 @@ public class CabinetForm {
 
     private void confirmDelete() {
         if (med == null) return;
-        new AlertDialog.Builder(host)
+        new AlertDialog.Builder(host, Ui.dialogTheme(host))
                 .setTitle("حذف " + med.name)
                 .setMessage("هيتشال الدوا هو وكل سجله، ومن التابين الاتنين. متأكد؟")
                 .setPositiveButton("احذف", new DialogInterface.OnClickListener() {
