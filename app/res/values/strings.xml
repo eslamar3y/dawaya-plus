@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">دوايا+</string>
+    <string name="widget_desc">جرعات النهارده، وتقدر تعلم الجرعة كأنها اتأخذت من غير ما تفتح التطبيق</string>
+    <string name="widget_info_next_desc">جرعات النهاردة: الجرعة الجاية وكام جرعة خلصت</string>
+    <string name="widget_info_ring_desc">التزام النهاردة في دايرة، واضغط عليها تفتح جرعات النهاردة</string>
+    <string name="widget_info_timeline_desc">جرعات النهاردة على خط زمن، واضغط على أي نقطة تعلّمها</string>
+    <string name="widget_info_week_desc">جرعات الأسبوع، واضغط على أي يوم تفتحه في التطبيق</string>
+    <string name="widget_info_single_desc">جرعة واحدة كبيرة، والضغط عليها يعلّمها اتاخدت</string>
+    <string name="prayer_desc">مواقيت الصلاة الخمسة لليوم، والمواقيت الجاية في شريحة حمرا مع العد التنازلي</string>
+</resources>
