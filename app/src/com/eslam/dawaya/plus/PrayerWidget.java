@@ -21,14 +21,15 @@ import java.util.Calendar;
 import java.util.TimeZone;
 
 /**
- * Redesigned two-column prayer-times widget:
- * Left: 6 prayers vertically (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) with hollow/solid indicator dot.
- * Right: Hijri date, huge tall gradient clock (01:39), overlapping calligraphic Arabic weekday name
- * with tashkeel, and Gregorian date at bottom.
+ * Two-column prayer-times widget matching the exact reference design:
+ * Left: 6 prayers vertically (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) with hollow/solid dot.
+ * Right: Refined Hijri date, extra-tall condensed gradient clock, delicate Aref Ruqaa
+ * calligraphic Arabic weekday name overlapping the lower digits, and refined Gregorian date.
  */
 public class PrayerWidget extends AppWidgetProvider {
 
     static final String ACTION_TICK = "com.eslam.dawaya.plus.PRAYER_TICK";
+    private static Typeface calligraphyFace;
 
     private static final int[] NAMES = {
             R.id.pw_n0, R.id.pw_n1, R.id.pw_n2, R.id.pw_n3, R.id.pw_n4, R.id.pw_n5
@@ -39,6 +40,17 @@ public class PrayerWidget extends AppWidgetProvider {
     private static final int[] DOTS = {
             R.id.pw_d0, R.id.pw_d1, R.id.pw_d2, R.id.pw_d3, R.id.pw_d4, R.id.pw_d5
     };
+
+    private static Typeface calligraphy(Context c) {
+        if (calligraphyFace == null) {
+            try {
+                calligraphyFace = Typeface.createFromAsset(c.getAssets(), "fonts/calligraphy.ttf");
+            } catch (Throwable t) {
+                calligraphyFace = DayName.face(c);
+            }
+        }
+        return calligraphyFace;
+    }
 
     @Override
     public void onUpdate(Context c, AppWidgetManager mgr, int[] ids) {
@@ -116,7 +128,7 @@ public class PrayerWidget extends AppWidgetProvider {
                 break;
             }
         }
-        if (nextIdx == -1) nextIdx = 0; // After Isha -> next is Fajr
+        if (nextIdx == -1) nextIdx = 0;
 
         int activeInk = 0xFFFFFFFF;
         int activeDot = 0xFFD8F5D0;
@@ -135,18 +147,16 @@ public class PrayerWidget extends AppWidgetProvider {
             rv.setTextColor(TIMES[i], isNext ? activeInk : (isUpcoming ? upcomingTime : mutedInk));
         }
 
-        // Render right-column hero bitmap (Hijri date + tall gradient clock + calligraphic day + Gregorian date)
         float density = c.getResources().getDisplayMetrics().density;
-        int heroW = Math.max(240, Math.round(widthDp * 0.52f * density));
-        int heroH = Math.max(220, Math.round(heightDp * 0.90f * density));
-        // Cap bitmap dimensions so RemoteViews IPC payload always stays tiny and fast.
-        if (heroW > 640) {
-            heroH = Math.round(heroH * (640f / heroW));
-            heroW = 640;
+        int heroW = Math.max(280, Math.round(widthDp * 0.54f * density));
+        int heroH = Math.max(260, Math.round(heightDp * 0.92f * density));
+        if (heroW > 680) {
+            heroH = Math.round(heroH * (680f / heroW));
+            heroW = 680;
         }
-        if (heroH > 540) {
-            heroW = Math.round(heroW * (540f / heroH));
-            heroH = 540;
+        if (heroH > 580) {
+            heroW = Math.round(heroW * (580f / heroH));
+            heroH = 580;
         }
 
         int h12 = now.get(Calendar.HOUR_OF_DAY) % 12;
@@ -168,66 +178,79 @@ public class PrayerWidget extends AppWidgetProvider {
         return rv;
     }
 
-    /** Draw Hijri date, tall gradient clock, overlapping calligraphic day name, and Gregorian date. */
+    /** Draw Hijri date, extra-tall gradient clock, delicate Aref Ruqaa day name, and Gregorian date. */
     private static Bitmap renderHero(Context c, int w, int h, String hijri,
                                      String clock, String dayName, String greg) {
         Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bmp);
         float cx = w / 2f;
 
-        // 1. Top Hijri date
+        // 1. Top Hijri date (clean, refined size)
         Paint hp = new Paint(Paint.ANTI_ALIAS_FLAG);
-        hp.setColor(0xFFF0F2F5);
+        hp.setColor(0xFFE6E9EE);
         hp.setTextAlign(Paint.Align.CENTER);
-        hp.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        hp.setTextSize(h * 0.088f);
-        canvas.drawText(hijri, cx, h * 0.13f, hp);
+        hp.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+        hp.setTextSize(h * 0.064f);
+        canvas.drawText(hijri, cx, h * 0.11f, hp);
 
-        // 2. Huge tall condensed clock with vertical white-to-faded gradient
+        // 2. Extra-tall condensed clock digits with smooth top-to-bottom fade
         Paint cp = new Paint(Paint.ANTI_ALIAS_FLAG);
         cp.setTextAlign(Paint.Align.CENTER);
         cp.setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));
-        cp.setTextScaleX(0.64f);
-        float clockSize = h * 0.54f;
+        cp.setTextScaleX(0.46f);
+        float clockSize = h * 0.66f;
         cp.setTextSize(clockSize);
         float cw = cp.measureText(clock);
-        if (cw > w * 0.94f) {
-            clockSize = clockSize * (w * 0.94f) / cw;
+        if (cw > w * 0.90f) {
+            clockSize = clockSize * (w * 0.90f) / cw;
             cp.setTextSize(clockSize);
         }
         Paint.FontMetrics cfm = cp.getFontMetrics();
-        float clockBase = h * 0.72f;
+        float clockBase = h * 0.77f;
         float clockTop = clockBase + cfm.ascent;
         cp.setShader(new LinearGradient(0, clockTop, 0, clockBase,
-                new int[]{0xFFFFFFFF, 0xFFE2E6EC, 0x55AEB4BC, 0x18FFFFFF},
-                new float[]{0f, 0.42f, 0.78f, 1f}, Shader.TileMode.CLAMP));
+                new int[]{0xFFFFFFFF, 0xFFECEFF3, 0x55A8AEB8, 0x0AFFFFFF},
+                new float[]{0f, 0.42f, 0.80f, 1f}, Shader.TileMode.CLAMP));
         canvas.drawText(clock, cx, clockBase, cp);
 
-        // 3. Calligraphic Arabic weekday name overlapping lower portion of clock
-        Paint dp = new Paint(Paint.ANTI_ALIAS_FLAG);
-        dp.setTypeface(DayName.face(c));
-        dp.setTextAlign(Paint.Align.CENTER);
-        dp.setSubpixelText(true);
-        float daySize = h * 0.23f;
-        dp.setTextSize(daySize);
-        float dw = dp.measureText(dayName);
-        if (dw > w * 0.92f) {
-            daySize = daySize * (w * 0.92f) / dw;
-            dp.setTextSize(daySize);
-        }
-        Paint.FontMetrics dfm = dp.getFontMetrics();
-        float dayBase = h * 0.74f;
-        dp.setShadowLayer(h * 0.03f, 0, h * 0.012f, 0xDD000000);
-        dp.setShader(new LinearGradient(0, dayBase + dfm.ascent, 0, dayBase + dfm.descent,
-                new int[]{0xFFFFFFFF, 0xFFD9F7CE}, new float[]{0f, 1f}, Shader.TileMode.CLAMP));
-        canvas.drawText(dayName, cx, dayBase, dp);
+        // 3. Delicate calligraphic Arabic weekday name (Aref Ruqaa) overlapping bottom of clock
+        Paint dpStroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+        dpStroke.setTypeface(calligraphy(c));
+        dpStroke.setTextAlign(Paint.Align.CENTER);
+        dpStroke.setSubpixelText(true);
+        dpStroke.setStyle(Paint.Style.STROKE);
+        dpStroke.setStrokeWidth(Math.max(2f, h * 0.012f));
+        dpStroke.setColor(0xCC06080A);
 
-        // 4. Bottom Gregorian date
+        Paint dpFill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        dpFill.setTypeface(calligraphy(c));
+        dpFill.setTextAlign(Paint.Align.CENTER);
+        dpFill.setSubpixelText(true);
+        dpFill.setStyle(Paint.Style.FILL);
+
+        float daySize = h * 0.22f;
+        dpFill.setTextSize(daySize);
+        float dw = dpFill.measureText(dayName);
+        if (dw > w * 0.90f) {
+            daySize = daySize * (w * 0.90f) / dw;
+            dpFill.setTextSize(daySize);
+        }
+        dpStroke.setTextSize(daySize);
+
+        Paint.FontMetrics dfm = dpFill.getFontMetrics();
+        float dayBase = h * 0.76f;
+        dpFill.setShadowLayer(h * 0.025f, 0, h * 0.01f, 0xCC000000);
+        dpFill.setShader(new LinearGradient(0, dayBase + dfm.ascent, 0, dayBase + dfm.descent,
+                new int[]{0xFFF6FFF2, 0xFFCFF4C4}, new float[]{0f, 1f}, Shader.TileMode.CLAMP));
+        canvas.drawText(dayName, cx, dayBase, dpStroke);
+        canvas.drawText(dayName, cx, dayBase, dpFill);
+
+        // 4. Bottom Gregorian date (clean, refined size)
         Paint gp = new Paint(Paint.ANTI_ALIAS_FLAG);
-        gp.setColor(0xFFD0D4DC);
+        gp.setColor(0xFFC8CCD4);
         gp.setTextAlign(Paint.Align.CENTER);
         gp.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
-        gp.setTextSize(h * 0.082f);
+        gp.setTextSize(h * 0.058f);
         canvas.drawText(greg, cx, h * 0.94f, gp);
 
         return bmp;

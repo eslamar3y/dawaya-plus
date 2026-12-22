@@ -32,7 +32,7 @@
             <TextView android:id="@+id/pw_t0" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:singleLine="true" android:text="5:30" android:textColor="#FFA0A4AA" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_n0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:gravity="end" android:singleLine="true" android:text="الفجر" android:textColor="#FFA0A4AA" android:textSize="13.5sp" android:paddingEnd="6dp" />
+                android:gravity="right" android:singleLine="true" android:paddingRight="8dp" android:text="الفجر" android:textColor="#FFA0A4AA" android:textSize="13.5sp" />
             <TextView android:id="@+id/pw_d0" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:singleLine="true" android:text="○" android:textColor="#FF90949A" android:textSize="11sp" />
         </LinearLayout>
@@ -47,7 +47,7 @@
             <TextView android:id="@+id/pw_t1" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:singleLine="true" android:text="6:56" android:textColor="#FFA0A4AA" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_n1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:gravity="end" android:singleLine="true" android:text="الشروق" android:textColor="#FFA0A4AA" android:textSize="13.5sp" android:paddingEnd="6dp" />
+                android:gravity="right" android:singleLine="true" android:paddingRight="8dp" android:text="الشروق" android:textColor="#FFA0A4AA" android:textSize="13.5sp" />
             <TextView android:id="@+id/pw_d1" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:singleLine="true" android:text="○" android:textColor="#FF90949A" android:textSize="11sp" />
         </LinearLayout>
@@ -62,7 +62,7 @@
             <TextView android:id="@+id/pw_t2" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:singleLine="true" android:text="12:41" android:textColor="#FFA0A4AA" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_n2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:gravity="end" android:singleLine="true" android:text="الظهر" android:textColor="#FFA0A4AA" android:textSize="13.5sp" android:paddingEnd="6dp" />
+                android:gravity="right" android:singleLine="true" android:paddingRight="8dp" android:text="الظهر" android:textColor="#FFA0A4AA" android:textSize="13.5sp" />
             <TextView android:id="@+id/pw_d2" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:singleLine="true" android:text="○" android:textColor="#FF90949A" android:textSize="11sp" />
         </LinearLayout>
@@ -77,7 +77,7 @@
             <TextView android:id="@+id/pw_t3" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:singleLine="true" android:text="3:59" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_n3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:gravity="end" android:singleLine="true" android:text="العصر" android:textColor="#FFFFFFFF" android:textSize="13.5sp" android:textStyle="bold" android:paddingEnd="6dp" />
+                android:gravity="right" android:singleLine="true" android:paddingRight="8dp" android:text="العصر" android:textColor="#FFFFFFFF" android:textSize="13.5sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_d3" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:singleLine="true" android:text="●" android:textColor="#FFD8F5D0" android:textSize="11sp" />
         </LinearLayout>
@@ -92,7 +92,7 @@
             <TextView android:id="@+id/pw_t4" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:singleLine="true" android:text="6:26" android:textColor="#FFE0E2E6" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_n4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:gravity="end" android:singleLine="true" android:text="المغرب" android:textColor="#FFA0A4AA" android:textSize="13.5sp" android:paddingEnd="6dp" />
+                android:gravity="right" android:singleLine="true" android:paddingRight="8dp" android:text="المغرب" android:textColor="#FFA0A4AA" android:textSize="13.5sp" />
             <TextView android:id="@+id/pw_d4" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:singleLine="true" android:text="○" android:textColor="#FF90949A" android:textSize="11sp" />
         </LinearLayout>
@@ -107,7 +107,7 @@
             <TextView android:id="@+id/pw_t5" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:singleLine="true" android:text="7:43" android:textColor="#FFE0E2E6" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_n5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:gravity="end" android:singleLine="true" android:text="العشاء" android:textColor="#FFA0A4AA" android:textSize="13.5sp" android:paddingEnd="6dp" />
+                android:gravity="right" android:singleLine="true" android:paddingRight="8dp" android:text="العشاء" android:textColor="#FFA0A4AA" android:textSize="13.5sp" />
             <TextView android:id="@+id/pw_d5" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:singleLine="true" android:text="○" android:textColor="#FF90949A" android:textSize="11sp" />
         </LinearLayout>
