@@ -21,10 +21,10 @@ import java.util.Calendar;
 import java.util.TimeZone;
 
 /**
- * Two-column prayer-times widget matching the exact reference design:
- * Left: 6 prayers vertically (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha) with hollow/solid dot.
- * Right: Refined Hijri date, extra-tall condensed gradient clock, delicate Aref Ruqaa
- * calligraphic Arabic weekday name overlapping the lower digits, and refined Gregorian date.
+ * Transparent two-column prayer-times widget matching the exact target design:
+ * Left: 6 compact prayer rows with larger ○/● circles and pastel-mint active time + dot.
+ * Right: Tight Hijri date, extra-tall narrow gradient clock, wide Amiri kashida Arabic
+ * weekday name sitting cleanly on the clock's lower baseline, and Gregorian date below.
  */
 public class PrayerWidget extends AppWidgetProvider {
 
@@ -97,7 +97,7 @@ public class PrayerWidget extends AppWidgetProvider {
             if (Build.VERSION.SDK_INT >= 23) flags |= PendingIntent.FLAG_IMMUTABLE;
             PendingIntent pi = PendingIntent.getBroadcast(c, 7301, i, flags);
             am.setInexactRepeating(AlarmManager.RTC, System.currentTimeMillis() + 60000L,
-                    5L * 60L * 1000L, pi);
+                    60000L, pi);
         } catch (Throwable ignored) {
         }
     }
@@ -130,11 +130,11 @@ public class PrayerWidget extends AppWidgetProvider {
         }
         if (nextIdx == -1) nextIdx = 0;
 
-        int activeInk = 0xFFFFFFFF;
-        int activeDot = 0xFFD8F5D0;
-        int upcomingTime = 0xFFE6E8EC;
-        int mutedInk = 0xFF969BA3;
-        int mutedDot = 0xFF888D96;
+        int activeMint = 0xFFD9F5BE;
+        int activeName = 0xFFFFFFFF;
+        int upcomingTime = 0xFFECEEF2;
+        int upcomingName = 0xFFC4C8D0;
+        int pastInk = 0xFF8A909A;
 
         for (int i = 0; i < 6; i++) {
             rv.setTextViewText(NAMES[i], Prayer.NAMES6[i]);
@@ -142,17 +142,17 @@ public class PrayerWidget extends AppWidgetProvider {
             boolean isNext = (i == nextIdx);
             boolean isUpcoming = (t6[i] > nowMs);
             rv.setTextViewText(DOTS[i], isNext ? "●" : "○");
-            rv.setTextColor(DOTS[i], isNext ? activeDot : mutedDot);
-            rv.setTextColor(NAMES[i], isNext ? activeInk : mutedInk);
-            rv.setTextColor(TIMES[i], isNext ? activeInk : (isUpcoming ? upcomingTime : mutedInk));
+            rv.setTextColor(DOTS[i], isNext ? activeMint : (isUpcoming ? 0xFF969CA6 : pastInk));
+            rv.setTextColor(NAMES[i], isNext ? activeName : (isUpcoming ? upcomingName : pastInk));
+            rv.setTextColor(TIMES[i], isNext ? activeMint : (isUpcoming ? upcomingTime : pastInk));
         }
 
         float density = c.getResources().getDisplayMetrics().density;
-        int heroW = Math.max(280, Math.round(widthDp * 0.54f * density));
-        int heroH = Math.max(260, Math.round(heightDp * 0.92f * density));
-        if (heroW > 680) {
-            heroH = Math.round(heroH * (680f / heroW));
-            heroW = 680;
+        int heroW = Math.max(320, Math.round(widthDp * 0.58f * density));
+        int heroH = Math.max(260, Math.round(heightDp * 0.96f * density));
+        if (heroW > 700) {
+            heroH = Math.round(heroH * (700f / heroW));
+            heroW = 700;
         }
         if (heroH > 580) {
             heroW = Math.round(heroW * (580f / heroH));
@@ -178,28 +178,28 @@ public class PrayerWidget extends AppWidgetProvider {
         return rv;
     }
 
-    /** Draw Hijri date, extra-tall gradient clock, delicate Aref Ruqaa day name, and Gregorian date. */
+    /** Draw tight Hijri date, extra-tall gradient clock, wide Amiri kashida day name, and Gregorian date. */
     private static Bitmap renderHero(Context c, int w, int h, String hijri,
                                      String clock, String dayName, String greg) {
         Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bmp);
         float cx = w / 2f;
 
-        // 1. Top Hijri date (clean, refined size)
+        // 1. Top Hijri date (compact, sitting cleanly just above clock)
         Paint hp = new Paint(Paint.ANTI_ALIAS_FLAG);
-        hp.setColor(0xFFE6E9EE);
+        hp.setColor(0xFFEAECEF);
         hp.setTextAlign(Paint.Align.CENTER);
         hp.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
-        hp.setTextSize(h * 0.064f);
-        hp.setShadowLayer(4f, 0f, 1.5f, 0xCC000000);
-        canvas.drawText(hijri, cx, h * 0.11f, hp);
+        hp.setTextSize(h * 0.072f);
+        hp.setShadowLayer(3f, 0f, 1f, 0xAA000000);
+        canvas.drawText(hijri, cx, h * 0.095f, hp);
 
-        // 2. Extra-tall condensed clock digits with smooth top-to-bottom fade
+        // 2. Extra-tall narrow condensed clock filling the vertical span between dates
         Paint cp = new Paint(Paint.ANTI_ALIAS_FLAG);
         cp.setTextAlign(Paint.Align.CENTER);
         cp.setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));
-        cp.setTextScaleX(0.46f);
-        float clockSize = h * 0.66f;
+        cp.setTextScaleX(0.43f);
+        float clockSize = h * 0.78f;
         cp.setTextSize(clockSize);
         float cw = cp.measureText(clock);
         if (cw > w * 0.90f) {
@@ -207,53 +207,50 @@ public class PrayerWidget extends AppWidgetProvider {
             cp.setTextSize(clockSize);
         }
         Paint.FontMetrics cfm = cp.getFontMetrics();
-        float clockBase = h * 0.77f;
+        float clockBase = h * 0.79f;
         float clockTop = clockBase + cfm.ascent;
         cp.setShader(new LinearGradient(0, clockTop, 0, clockBase,
-                new int[]{0xFFFFFFFF, 0xFFECEFF3, 0x55A8AEB8, 0x0AFFFFFF},
-                new float[]{0f, 0.42f, 0.80f, 1f}, Shader.TileMode.CLAMP));
+                new int[]{0xFFFFFFFF, 0xFFEAEFF4, 0x559AA0A8, 0x05FFFFFF},
+                new float[]{0f, 0.38f, 0.78f, 1f}, Shader.TileMode.CLAMP));
         canvas.drawText(clock, cx, clockBase, cp);
 
-        // 3. Delicate calligraphic Arabic weekday name (Aref Ruqaa) overlapping bottom of clock
+        // 3. Delicate, wide Amiri kashida Arabic weekday name right on the bottom baseline (no heavy blur)
         Paint dpStroke = new Paint(Paint.ANTI_ALIAS_FLAG);
         dpStroke.setTypeface(calligraphy(c));
         dpStroke.setTextAlign(Paint.Align.CENTER);
         dpStroke.setSubpixelText(true);
         dpStroke.setStyle(Paint.Style.STROKE);
-        dpStroke.setStrokeWidth(Math.max(2f, h * 0.012f));
-        dpStroke.setColor(0xCC06080A);
+        dpStroke.setStrokeWidth(Math.max(1.5f, h * 0.008f));
+        dpStroke.setColor(0xDD000000);
 
         Paint dpFill = new Paint(Paint.ANTI_ALIAS_FLAG);
         dpFill.setTypeface(calligraphy(c));
         dpFill.setTextAlign(Paint.Align.CENTER);
         dpFill.setSubpixelText(true);
         dpFill.setStyle(Paint.Style.FILL);
+        dpFill.setColor(0xFFD9F5BE);
 
-        float daySize = h * 0.22f;
+        float daySize = h * 0.21f;
         dpFill.setTextSize(daySize);
         float dw = dpFill.measureText(dayName);
-        if (dw > w * 0.90f) {
-            daySize = daySize * (w * 0.90f) / dw;
+        if (dw > w * 0.94f) {
+            daySize = daySize * (w * 0.94f) / dw;
             dpFill.setTextSize(daySize);
         }
         dpStroke.setTextSize(daySize);
 
-        Paint.FontMetrics dfm = dpFill.getFontMetrics();
-        float dayBase = h * 0.76f;
-        dpFill.setShadowLayer(h * 0.025f, 0, h * 0.01f, 0xCC000000);
-        dpFill.setShader(new LinearGradient(0, dayBase + dfm.ascent, 0, dayBase + dfm.descent,
-                new int[]{0xFFF6FFF2, 0xFFCFF4C4}, new float[]{0f, 1f}, Shader.TileMode.CLAMP));
+        float dayBase = h * 0.80f;
         canvas.drawText(dayName, cx, dayBase, dpStroke);
         canvas.drawText(dayName, cx, dayBase, dpFill);
 
-        // 4. Bottom Gregorian date (clean, refined size)
+        // 4. Bottom Gregorian date (compact, refined muted grey)
         Paint gp = new Paint(Paint.ANTI_ALIAS_FLAG);
-        gp.setColor(0xFFC8CCD4);
+        gp.setColor(0xFF9EA4AE);
         gp.setTextAlign(Paint.Align.CENTER);
         gp.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
-        gp.setTextSize(h * 0.058f);
-        gp.setShadowLayer(4f, 0f, 1.5f, 0xCC000000);
-        canvas.drawText(greg, cx, h * 0.94f, gp);
+        gp.setTextSize(h * 0.064f);
+        gp.setShadowLayer(3f, 0f, 1f, 0xAA000000);
+        canvas.drawText(greg, cx, h * 0.96f, gp);
 
         return bmp;
     }

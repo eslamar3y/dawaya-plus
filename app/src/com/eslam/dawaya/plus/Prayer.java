@@ -234,9 +234,15 @@ public final class Prayer {
     /** Six prayer slots including Sunrise (الشروق), for the two-column prayer widget. */
     public static final String[] NAMES6 = {"الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"};
 
-    /** Calligraphic weekday names with full tashkeel (Saturday..Friday). */
+    /** Calligraphic weekday names with tashkeel and graceful kashida sweep (Saturday..Friday). */
     public static final String[] WEEK_TASHKEEL = {
-            "السَّبْت", "الأَحَد", "الإِثْنَيْن", "الثُّلاثَاء", "الأَرْبِعَاء", "الخَمِيس", "الجُمُعَة"
+            "السَّــــــبْت",
+            "الأَحَــــــد",
+            "الإِثْنَــــــيْن",
+            "الثُّلاثَــــــاء",
+            "الأَرْبِــــــعَاء",
+            "الخَمِــــــيس",
+            "الجُمُــــــعَة"
     };
 
     private static final String[] HIJRI_MONTHS = {
@@ -319,7 +325,7 @@ public final class Prayer {
         return h + ":" + (min < 10 ? "0" : "") + min;
     }
 
-    /** Offline Kuwaiti/tabular Hijri date string, e.g., "12 رجب 1448". */
+    /** Offline Hijri date string aligned with Egypt/Umm al-Qura calendar, e.g., "16 رجب 1448". */
     public static String hijriDate(Calendar cal) {
         int day = cal.get(Calendar.DAY_OF_MONTH);
         int month = cal.get(Calendar.MONTH) + 1;
@@ -328,7 +334,7 @@ public final class Prayer {
         if (m < 3) { y -= 1; m += 12; }
         int a = y / 100;
         int b = 2 - a + (a / 4);
-        long jd = (long) Math.floor(365.25 * (y + 4716)) + (long) Math.floor(30.6001 * (m + 1)) + day + b - 1524;
+        long jd = (long) Math.floor(365.25 * (y + 4716)) + (long) Math.floor(30.6001 * (m + 1)) + day + b - 1524 + 1;
         long l = jd - 1948440 + 10632;
         long n = (l - 1) / 10631;
         l = l - 10631 * n + 354;

@@ -7,17 +7,17 @@
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:background="@android:color/transparent"
-    android:paddingStart="14dp"
-    android:paddingEnd="12dp"
-    android:paddingTop="12dp"
-    android:paddingBottom="12dp">
+    android:paddingStart="10dp"
+    android:paddingEnd="8dp"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp">
 
-    <!-- Left column: 6 prayer times vertically -->
+    <!-- Left column: 6 prayer times tightly spaced to match target -->
     <LinearLayout
         android:id="@+id/pw_list"
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_weight="0.44"
+        android:layout_weight="0.41"
         android:orientation="vertical"
         android:gravity="center_vertical"
         android:paddingEnd="10dp">
@@ -30,11 +30,11 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
             <TextView android:id="@+id/pw_t0" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:singleLine="true" android:text="5:30" android:textColor="#FFA0A4AA" android:textSize="13sp" android:textStyle="bold" />
+                android:singleLine="true" android:text="5:16" android:textColor="#FF8A909A" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_n0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:gravity="right" android:singleLine="true" android:paddingRight="8dp" android:text="الفجر" android:textColor="#FFA0A4AA" android:textSize="13.5sp" />
+                android:gravity="right" android:singleLine="true" android:paddingRight="7dp" android:text="الفجر" android:textColor="#FF8A909A" android:textSize="13.5sp" />
             <TextView android:id="@+id/pw_d0" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:singleLine="true" android:text="○" android:textColor="#FF90949A" android:textSize="11sp" />
+                android:singleLine="true" android:text="○" android:textColor="#FF8A909A" android:textSize="14sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -45,11 +45,11 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
             <TextView android:id="@+id/pw_t1" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:singleLine="true" android:text="6:56" android:textColor="#FFA0A4AA" android:textSize="13sp" android:textStyle="bold" />
+                android:singleLine="true" android:text="6:49" android:textColor="#FF8A909A" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_n1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:gravity="right" android:singleLine="true" android:paddingRight="8dp" android:text="الشروق" android:textColor="#FFA0A4AA" android:textSize="13.5sp" />
+                android:gravity="right" android:singleLine="true" android:paddingRight="7dp" android:text="الشروق" android:textColor="#FF8A909A" android:textSize="13.5sp" />
             <TextView android:id="@+id/pw_d1" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:singleLine="true" android:text="○" android:textColor="#FF90949A" android:textSize="11sp" />
+                android:singleLine="true" android:text="○" android:textColor="#FF8A909A" android:textSize="14sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -60,11 +60,11 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
             <TextView android:id="@+id/pw_t2" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:singleLine="true" android:text="12:41" android:textColor="#FFA0A4AA" android:textSize="13sp" android:textStyle="bold" />
+                android:singleLine="true" android:text="11:56" android:textColor="#FF8A909A" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_n2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:gravity="right" android:singleLine="true" android:paddingRight="8dp" android:text="الظهر" android:textColor="#FFA0A4AA" android:textSize="13.5sp" />
+                android:gravity="right" android:singleLine="true" android:paddingRight="7dp" android:text="الظهر" android:textColor="#FF8A909A" android:textSize="13.5sp" />
             <TextView android:id="@+id/pw_d2" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:singleLine="true" android:text="○" android:textColor="#FF90949A" android:textSize="11sp" />
+                android:singleLine="true" android:text="○" android:textColor="#FF8A909A" android:textSize="14sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -75,11 +75,11 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
             <TextView android:id="@+id/pw_t3" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:singleLine="true" android:text="3:59" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" />
+                android:singleLine="true" android:text="2:43" android:textColor="#FFD9F5BE" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_n3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:gravity="right" android:singleLine="true" android:paddingRight="8dp" android:text="العصر" android:textColor="#FFFFFFFF" android:textSize="13.5sp" android:textStyle="bold" />
+                android:gravity="right" android:singleLine="true" android:paddingRight="7dp" android:text="العصر" android:textColor="#FFFFFFFF" android:textSize="13.5sp" />
             <TextView android:id="@+id/pw_d3" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:singleLine="true" android:text="●" android:textColor="#FFD8F5D0" android:textSize="11sp" />
+                android:singleLine="true" android:text="●" android:textColor="#FFD9F5BE" android:textSize="14sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -90,11 +90,11 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
             <TextView android:id="@+id/pw_t4" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:singleLine="true" android:text="6:26" android:textColor="#FFE0E2E6" android:textSize="13sp" android:textStyle="bold" />
+                android:singleLine="true" android:text="5:01" android:textColor="#FFECEEF2" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_n4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:gravity="right" android:singleLine="true" android:paddingRight="8dp" android:text="المغرب" android:textColor="#FFA0A4AA" android:textSize="13.5sp" />
+                android:gravity="right" android:singleLine="true" android:paddingRight="7dp" android:text="المغرب" android:textColor="#FFC4C8D0" android:textSize="13.5sp" />
             <TextView android:id="@+id/pw_d4" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:singleLine="true" android:text="○" android:textColor="#FF90949A" android:textSize="11sp" />
+                android:singleLine="true" android:text="○" android:textColor="#FF969CA6" android:textSize="14sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -105,31 +105,31 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
             <TextView android:id="@+id/pw_t5" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:singleLine="true" android:text="7:43" android:textColor="#FFE0E2E6" android:textSize="13sp" android:textStyle="bold" />
+                android:singleLine="true" android:text="6:25" android:textColor="#FFECEEF2" android:textSize="13sp" android:textStyle="bold" />
             <TextView android:id="@+id/pw_n5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-                android:gravity="right" android:singleLine="true" android:paddingRight="8dp" android:text="العشاء" android:textColor="#FFA0A4AA" android:textSize="13.5sp" />
+                android:gravity="right" android:singleLine="true" android:paddingRight="7dp" android:text="العشاء" android:textColor="#FFC4C8D0" android:textSize="13.5sp" />
             <TextView android:id="@+id/pw_d5" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:singleLine="true" android:text="○" android:textColor="#FF90949A" android:textSize="11sp" />
+                android:singleLine="true" android:text="○" android:textColor="#FF969CA6" android:textSize="14sp" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Thin vertical divider (ImageView, 100% RemoteViews-safe!) -->
+    <!-- Thin subtle vertical divider -->
     <ImageView
         android:id="@+id/pw_divider"
         android:layout_width="1dp"
         android:layout_height="match_parent"
         android:layout_marginTop="4dp"
         android:layout_marginBottom="4dp"
-        android:background="#44FFFFFF"
+        android:background="#38FFFFFF"
         android:contentDescription="" />
 
-    <!-- Right column: Hijri date + tall gradient clock + overlapping calligraphic day + Gregorian date -->
+    <!-- Right column: Hijri date + extra-tall gradient clock + wide Amiri kashida day + Gregorian date -->
     <FrameLayout
         android:id="@+id/pw_head"
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_weight="0.56"
-        android:paddingStart="8dp">
+        android:layout_weight="0.59"
+        android:paddingStart="6dp">
 
         <ImageView
             android:id="@+id/pw_hero"
