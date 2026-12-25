@@ -191,6 +191,7 @@ public class PrayerWidget extends AppWidgetProvider {
         hp.setTextAlign(Paint.Align.CENTER);
         hp.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         hp.setTextSize(h * 0.064f);
+        hp.setShadowLayer(4f, 0f, 1.5f, 0xCC000000);
         canvas.drawText(hijri, cx, h * 0.11f, hp);
 
         // 2. Extra-tall condensed clock digits with smooth top-to-bottom fade
@@ -251,6 +252,7 @@ public class PrayerWidget extends AppWidgetProvider {
         gp.setTextAlign(Paint.Align.CENTER);
         gp.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         gp.setTextSize(h * 0.058f);
+        gp.setShadowLayer(4f, 0f, 1.5f, 0xCC000000);
         canvas.drawText(greg, cx, h * 0.94f, gp);
 
         return bmp;

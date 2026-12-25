@@ -6,7 +6,7 @@
     android:layoutDirection="ltr"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:background="@drawable/pw_bg_ref"
+    android:background="@android:color/transparent"
     android:paddingStart="14dp"
     android:paddingEnd="12dp"
     android:paddingTop="12dp"
